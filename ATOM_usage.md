@@ -1,8 +1,10 @@
 ## Atom mit Platform-IO Plugin
 
 Vorraussetzung für die folgenden Schritte ist eine erfolgreiche installation der Atom-IDE.
+Da Atom genau wie Visual Studio Code auf Platfrom IO aufbaut kann das selbe template verwendet werden.
 
 ### Installation des Platform-IO Plugin
+
 Das Plugin wird über den internen plugin manager installiert. Eine internetverbindung ist nötig.
 ![](images/platformio/install_1.png)
 ![](images/platformio/install_2.png)
@@ -13,7 +15,7 @@ Die installation von Clang ist optional.
 
 ### Projekt erstellen
 
-Um ein neues Projekt zu erstellen muss das [Platform IO Template](https://github.com/teeheee/goldboard4/raw/master/goldboard4-AtomPio-template.zip) heruntergeladen werden und an dem bevorzugten Speicherort extrahiert werden. Es bietet sich an das Template Archiv für später zwischen zu speichern.
+Um ein neues Projekt zu erstellen muss das VSC_Template heruntergeladen werden und an dem bevorzugten Speicherort extrahiert werden. Es bietet sich an das Template Archiv für später zwischen zu speichern.
 Mit dem Menüpunkt Add Projekt Folder kann der Ordner geöffnet werden.
 ![](images/platformio/usage_1.png)
 Die main.cpp findet ihr im src Ordner. Mit dem Haken am linken Rand könnt ihr Compilieren. Der Pfeil ist fürs übertragen. Der Stecker links unten ist für den Seriel Monitor.
@@ -28,15 +30,10 @@ Also entweder stk500 oder avrispmkii.
 
 ![](images/platformio/bootloader_fuses_3.png)
 Nun könnt ihr links unten über das Terminal Symbol eine Konsole öffnen und folgende Befehle eingeben.
-Für den Bootloader:
 
-> pio run -t uploadboot
+> pio run -t bootloader
 
-Für die Fuses:
-
-> pio run -t fuse
-
-Es werden nun automatisch die richtigen Fuses oder der Bootloader übertragen.
+Es werden nun automatisch die richtigen Fuses und der Bootloader übertragen.
 Beim übertragen des Bootloaders sollte die Led am Goldboard blinken.
 
 
@@ -44,33 +41,14 @@ Beim übertragen des Bootloaders sollte die Led am Goldboard blinken.
 
 Eine kurze Übersicht über alle Befehle:
 
-Fuses setzen:
-> pio run -t fuse
-
-Bootloader übertragen:
-> pio run -t uploadboot
+Bootloader und fuses übertragen:
+> pio run -t bootloader
 
 Programm compilieren
 > pio run
 
 Programm übertragen:
 > pio run -t upload
-
-Goldboardlib updaten:
-> pio run -t update
-
-Simulator starten:
-> pio run -t simulate
-
-Für den simulate Befehl muss der Simulator von https://github.com/teeheee/goldboard4-simulator
-heruntergeladen werden und die config.json Datei wie folgt angepasst werden:
-
-'''
-{
-  "firmware" : ".pioenvs/main/firmware.hex",
-  ....
-}
-'''
 
 ### Problemlösungen
 
